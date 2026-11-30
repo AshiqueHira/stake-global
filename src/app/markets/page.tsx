@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ButtonLink, TextLink } from "@/components/ui";
+import { ContactBand, MarketRows } from "@/components/market-page";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="Markets" path="/markets/" />
+        <Breadcrumbs path="/markets/" />
         <h1>
           Global markets.
           <br />
@@ -24,95 +24,9 @@ export default function Page() {
           instruments and availability.
         </p>
       </section>
-      <div className="wrap">
-        <section className="market-detail" id="forex">
-          <div>
-            <span className="num">01 / MARKET OVERVIEW</span>
-            <h2>Forex</h2>
-          </div>
-          <div>
-            <p>
-              Currency markets reflect the relative value of one currency
-              against another. Price movements are influenced by economic
-              developments and changing expectations.
-            </p>
-            <h3>What moves the market?</h3>
-            <p>
-              Interest rates, inflation, economic releases, and geopolitical
-              developments can influence currency prices.
-            </p>
-            <h3>Before you proceed</h3>
-            <p>
-              Ask our team about specific instruments, product structure,
-              trading conditions, and eligibility. Market prices can move
-              against your position.
-            </p>
-            <div className="below-link">
-              <TextLink href="/contact/?inquiry=platform">
-                Ask about Forex
-              </TextLink>
-            </div>
-          </div>
-        </section>
-        <section className="market-detail" id="metals">
-          <div>
-            <span className="num">02 / MARKET OVERVIEW</span>
-            <h2>Metals</h2>
-          </div>
-          <div>
-            <p>
-              Metals markets connect economic activity, supply, demand, and
-              investor sentiment. Different metals can respond differently to
-              changes in the global economy.
-            </p>
-            <h3>What moves the market?</h3>
-            <p>
-              Industrial demand, supply conditions, currency movements, and
-              broader economic uncertainty can influence metal prices.
-            </p>
-            <h3>Before you proceed</h3>
-            <p>
-              Ask our team about specific instruments, product structure,
-              trading conditions, and eligibility. Market prices can move
-              against your position.
-            </p>
-            <div className="below-link">
-              <TextLink href="/contact/?inquiry=platform">
-                Ask about Metals
-              </TextLink>
-            </div>
-          </div>
-        </section>
-        <section className="market-detail" id="indices">
-          <div>
-            <span className="num">03 / MARKET OVERVIEW</span>
-            <h2>Indices</h2>
-          </div>
-          <div>
-            <p>
-              A market index measures the performance of a defined group of
-              securities. It provides a way to observe movements across a
-              segment of a financial market.
-            </p>
-            <h3>What moves the market?</h3>
-            <p>
-              Company earnings, sector developments, interest-rate expectations,
-              and economic conditions can influence index movements.
-            </p>
-            <h3>Before you proceed</h3>
-            <p>
-              Ask our team about specific instruments, product structure,
-              trading conditions, and eligibility. Market prices can move
-              against your position.
-            </p>
-            <div className="below-link">
-              <TextLink href="/contact/?inquiry=platform">
-                Ask about Indices
-              </TextLink>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section className="wrap section" aria-label="Markets">
+        <MarketRows />
+      </section>
       <div className="wrap section">
         <div className="notice">
           <strong>Understand the product before trading.</strong>Market
@@ -121,16 +35,7 @@ export default function Page() {
           details with our team.
         </div>
       </div>
-      <section className="wrap cta-band" aria-label="Contact Stake Global">
-        <h2>
-          Your next move.
-          <br />
-          Let’s talk.
-        </h2>
-        <ButtonLink href="/contact/" className="white">
-          Contact Our Team
-        </ButtonLink>
-      </section>
+      <ContactBand />
     </>
   );
 }

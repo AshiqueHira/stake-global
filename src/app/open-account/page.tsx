@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="Open an Account" path="/open-account/" />
+        <Breadcrumbs path="/open-account/" />
         <h1>
           Your next chapter.
           <br />

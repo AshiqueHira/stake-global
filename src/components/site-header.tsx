@@ -6,13 +6,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "./brand";
 import { ButtonLink } from "./ui";
+import { navRoutes } from "@/lib/routes";
 
-const navigation = [
-  { href: "/markets/", label: "Markets" },
-  { href: "/platforms/", label: "Platforms" },
-  { href: "/about/", label: "About" },
-  { href: "/contact/", label: "Contact" },
-];
+const navigation = navRoutes.map(({ path, label }) => ({ href: path, label }));
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -76,7 +72,9 @@ export function SiteHeader() {
                 aria-current={
                   currentPath.replace(/\/$/, "") === href.replace(/\/$/, "")
                     ? "page"
-                    : undefined
+                    : `${currentPath.replace(/\/$/, "")}/`.startsWith(href)
+                      ? "true"
+                      : undefined
                 }
                 onClick={() => setOpen(false)}
               >

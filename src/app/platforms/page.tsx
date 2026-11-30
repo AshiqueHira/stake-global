@@ -1,11 +1,12 @@
 import { assetPath } from "@/lib/paths";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ButtonLink, TextLink } from "@/components/ui";
+import { ContactBand } from "@/components/market-page";
+import { TextLink } from "@/components/ui";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "MetaFix Trading Platform | Stake Global",
-  "Discover MetaFix, available through Stake Global. Speak with our team about platform access and account requirements.",
+  "Trading Platforms | Stake Global",
+  "Explore the trading platforms available through Stake Global, including MetaFix Trader. Speak with our team about platform access and account requirements.",
   "/platforms/",
 );
 
@@ -13,16 +14,15 @@ export default function Page() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="Platforms" path="/platforms/" />
+        <Breadcrumbs path="/platforms/" />
         <h1>
           Established technology.
           <br />
           <span className="muted">Your trading environment.</span>
         </h1>
         <p className="intro">
-          MetaFix is available through Stake Global. Our team
-          can guide you on platform access and the requirements for your
-          account.
+          MetaFix is available through Stake Global. Our team can guide you on
+          platform access and the requirements for your account.
         </p>
       </section>
       <div className="wrap">
@@ -63,12 +63,7 @@ export default function Page() {
             automated trading, with features determined by the supported
             configuration.
           </p>
-          <ul>
-            <li>Charting and analytical tools</li>
-            <li>Automated trading capabilities</li>
-            <li>Configuration-specific market access</li>
-          </ul>
-          <TextLink href="/contact/?inquiry=platform">Ask about MetaFix</TextLink>
+          <TextLink href="/platforms/metafix/">Explore MetaFix Trader</TextLink>
         </article>
       </section>
       <div className="wrap section content-divider">
@@ -81,16 +76,7 @@ export default function Page() {
           feature or market is available on every account.
         </div>
       </div>
-      <section className="wrap cta-band" aria-label="Contact Stake Global">
-        <h2>
-          Your next move.
-          <br />
-          Let’s talk.
-        </h2>
-        <ButtonLink href="/contact/" className="white">
-          Contact Our Team
-        </ButtonLink>
-      </section>
+      <ContactBand />
     </>
   );
 }

@@ -39,7 +39,8 @@ For a reproducible dependency install, use `npm ci` instead of `npm install`. Ex
 | `src/app/contact/page.tsx`                | Contact route and inquiry selection                                                                |
 | `src/app/open-account/page.tsx`           | Manual account-request process                                                                     |
 | `src/app/faqs/page.tsx`                   | FAQs                                                                                               |
-| `src/app/important-information/page.tsx`  | Legal information status                                                                           |
+| `src/app/legal/`                          | Legal hub plus risk disclosure, privacy policy, terms (pending pages are noindex) |
+| `src/lib/routes.ts`                       | Site hierarchy: drives header, footer, breadcrumbs, and sitemap                                    |
 | `src/app/not-found.tsx`                   | Custom 404                                                                                         |
 | `src/app/layout.tsx`                      | Shared page shell and default metadata                                                             |
 | `src/app/globals.css`                     | Complete responsive design system                                                                  |
@@ -62,7 +63,7 @@ Next.js development mode refreshes when source files change. Shared components l
 
 Local URLs default to http://localhost:3000. If deploying to an approved domain, set `NEXT_PUBLIC_SITE_URL` using .env.local or your host's environment settings. The supplied .env.example shows the optional setting.
 
-Robots metadata remains noindex,nofollow and robots.txt disallows crawling because this is a review version. Keep those restrictions until public launch is approved. Domain, DNS, and the existing hosted review have not been modified by this export.
+Indexing is enabled only on the Vercel production deployment (`VERCEL_ENV=production`) at https://www.stakeglobal.net. Previews and local builds are noindex and robots.txt disallows crawling. Set `SITE_INDEXABLE=true` to force indexing elsewhere. Routes marked `pending` in src/lib/routes.ts are noindex and excluded from the sitemap until approved text is supplied. /important-information/ permanently redirects to /legal/.
 
 The original hosted review's ChatGPT access gate is hosting infrastructure. It is not an application login and is not required locally. This package contains no customer authentication or portal.
 

@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   ...(!staticExport
     ? {
+        async redirects() {
+          return [
+            {
+              source: "/important-information/",
+              destination: "/legal/",
+              permanent: true,
+            },
+          ];
+        },
         async headers() {
           return [
             {

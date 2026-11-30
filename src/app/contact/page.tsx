@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="Contact" path="/contact/" />
+        <Breadcrumbs path="/contact/" />
         <h1>
           Let’s start
           <br />

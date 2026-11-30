@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { siteUrl } from "@/lib/site";
+import { isIndexable, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   title: "Stake Global | Trade Beyond the Limits.",
   description:
     "Explore Stake Global, its markets, and available trading platforms.",
-  robots: { index: false, follow: false },
+  robots: isIndexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   icons: { icon: assetPath("/assets/stake-logo.webp") },
 };
 

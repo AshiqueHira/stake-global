@@ -1,32 +1,43 @@
 import Link from "next/link";
+import { routeTrail } from "@/lib/routes";
 import { siteUrl } from "@/lib/site";
 
-export function Breadcrumbs({ label, path }: { label: string; path: string }) {
+/** Visible breadcrumb trail plus BreadcrumbList JSON-LD, derived from the route tree. */
+export function Breadcrumbs({ path }: { path: string }) {
+  const trail = routeTrail(path);
+  if (!trail.length) throw new Error(`Breadcrumbs: ${path} is not in routeTree`);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: label,
-        item: `${siteUrl}${path}`,
-      },
-    ],
+    itemListElement: trail.map((route, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: route.crumb ?? route.label,
+      item: `${siteUrl}${route.path}`,
+    })),
   };
 
   return (
     <>
       <nav aria-label="Breadcrumb" className="eyebrow breadcrumbs">
         <ol>
-          <li>
-            <Link href="/">Home</Link>
-          </li>
-          <li aria-current="page">
-            <span aria-hidden="true">/</span>
-            {label}
-          </li>
+          {trail.map((route, index) => {
+            const current = index === trail.length - 1;
+            return (
+              <li
+                key={route.path}
+                aria-current={current ? "page" : undefined}
+              >
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {current ? (
+                  (route.crumb ?? route.label)
+                ) : (
+                  <Link href={route.path}>{route.crumb ?? route.label}</Link>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </nav>
       <script

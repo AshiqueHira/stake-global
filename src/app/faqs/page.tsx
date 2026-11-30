@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="FAQs" path="/faqs/" />
+        <Breadcrumbs path="/faqs/" />
         <h1>
           Questions,
           <br />

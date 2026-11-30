@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
+import { findRoute } from "./routes";
 
-/** Set NEXT_PUBLIC_SITE_URL before an authorised deployment to another origin. */
+/**
+ * Canonical origin. Production is www.stakeglobal.net (the apex redirects there).
+ * NEXT_PUBLIC_SITE_URL overrides it, e.g. for the GitHub Pages subpath build.
+ */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.stakeglobal.net"
 ).replace(/\/$/, "");
 export const siteName = "Stake Global";
+
+/**
+ * Only the Vercel production deployment is indexable. Preview deployments,
+ * local builds, and other hosts stay noindex. SITE_INDEXABLE=true forces it on.
+ */
+export const isIndexable =
+  process.env.VERCEL_ENV === "production" ||
+  process.env.SITE_INDEXABLE === "true";
 
 export function pageMetadata(
   title: string,
   description: string,
   pathname: string,
 ): Metadata {
+  const indexable = isIndexable && !findRoute(pathname)?.pending;
   const artwork =
-    pathname === "/platforms/"
+    pathname.startsWith("/platforms/")
       ? {
           url: "/assets/platforms-glass.webp",
           alt: "Ruby glass fins in interlocking waves",
@@ -32,6 +45,9 @@ export function pageMetadata(
     title,
     description,
     alternates: { canonical },
+    robots: indexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       title,
       description,

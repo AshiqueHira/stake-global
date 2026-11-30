@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <section className="wrap page-hero">
-        <Breadcrumbs label="About Stake Global" path="/about/" />
+        <Breadcrumbs path="/about/" />
         <h1>
           A global vision.
           <br />

@@ -2,6 +2,7 @@ import { assetPath } from "@/lib/paths";
 import { AccountSteps } from "@/components/account-steps";
 import Link from "next/link";
 import { ArrowIcon, ButtonLink, TextLink, FAQItem } from "@/components/ui";
+import { MarketRows } from "@/components/market-page";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -83,39 +84,7 @@ export default function Page() {
             team about the details.
           </p>
         </div>
-        <Link className="market-row" href="/markets/#forex">
-          <span className="num">01</span>
-          <h3>Forex</h3>
-          <p>
-            Explore currency markets and the relationships between global
-            economies.
-          </p>
-          <span className="circle-arrow" aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </Link>
-        <Link className="market-row" href="/markets/#metals">
-          <span className="num">02</span>
-          <h3>Metals</h3>
-          <p>
-            Discover markets shaped by industrial demand, economic shifts, and
-            global sentiment.
-          </p>
-          <span className="circle-arrow" aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </Link>
-        <Link className="market-row" href="/markets/#indices">
-          <span className="num">03</span>
-          <h3>Indices</h3>
-          <p>
-            Explore the performance of groups of companies through market
-            indices.
-          </p>
-          <span className="circle-arrow" aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </Link>
+        <MarketRows />
         <div className="section-bottom">
           <TextLink href="/markets/">Explore our markets</TextLink>
         </div>
