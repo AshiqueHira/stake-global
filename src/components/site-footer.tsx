@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Brand } from "./brand";
 import { findRoute } from "@/lib/routes";
+import { markets } from "@/lib/markets";
 
 function children(path: string) {
   return (findRoute(path)?.children ?? []).map((route) => (
@@ -21,7 +22,11 @@ export function SiteFooter() {
         <div className="footer-col">
           <strong>Markets</strong>
           <Link href="/markets/">All Markets</Link>
-          {children("/markets/")}
+          {markets.map((market) => (
+            <Link key={market.slug} href={`/markets/#${market.slug}`}>
+              {market.name}
+            </Link>
+          ))}
         </div>
         <div className="footer-col">
           <strong>Platforms</strong>

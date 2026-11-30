@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ContactBand, MarketRows } from "@/components/market-page";
+import { ContactBand, MarketSections } from "@/components/market-page";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -24,9 +24,9 @@ export default function Page() {
           instruments and availability.
         </p>
       </section>
-      <section className="wrap section" aria-label="Markets">
-        <MarketRows />
-      </section>
+      <div className="wrap">
+        <MarketSections />
+      </div>
       <div className="wrap section">
         <div className="notice">
           <strong>Understand the product before trading.</strong>Market

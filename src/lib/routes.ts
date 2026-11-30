@@ -27,11 +27,6 @@ export const routeTree: Route = {
       path: "/markets/",
       label: "Markets",
       nav: true,
-      children: [
-        { path: "/markets/forex/", label: "Forex" },
-        { path: "/markets/metals/", label: "Metals" },
-        { path: "/markets/indices/", label: "Indices" },
-      ],
     },
     {
       path: "/platforms/",
